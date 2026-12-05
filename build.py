@@ -586,6 +586,8 @@ def main(src, out, report=None, gen_prefix='gen', name_tiles=False, cache_dir=No
     with open(out, 'w', encoding='utf-8') as f:
         f.write(f'#EXTM3U x-tvg-url="{epg_urls}" url-tvg="{epg_urls}"\n')
         for r in kept:
+            # a comma ends the details of an #EXTINF line, so names carry none (strict apps such as UHF reject them)
+            r['name'] = ' '.join(r['name'].replace(',', ' ').split())
             f.write(f'#EXTINF:-1 tvg-id="{esc(r["tvg_id"])}" tvg-name="{esc(r["name"])}" '
                     f'tvg-logo="{esc(r["logo"])}" group-title="{esc(r["group"])}",{r["name"]}\n{r["url"]}\n')
     if report:

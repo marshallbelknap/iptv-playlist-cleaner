@@ -490,7 +490,7 @@ STATE_CODES = {'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas
                'SD': 'South Dakota', 'TN': 'Tennessee', 'TX': 'Texas', 'UT': 'Utah', 'VT': 'Vermont', 'VA': 'Virginia',
                'WA': 'Washington', 'WV': 'West Virginia', 'WI': 'Wisconsin', 'WY': 'Wyoming'}
 STATE_ABBR = {**{v: k for k, v in STATE_CODES.items()}, 'Louisiana': 'LA', 'New York': 'NY'}  # not read as states
-# market names used in two states: the state is added ('Portland, ME' / 'Portland, OR'). Markets that simply
+# market names used in two states: the state is added ('Portland ME' / 'Portland OR'). Markets that simply
 # cross a state line (Cincinnati, Kansas City ...) keep the plain name.
 CROSS_STATE_MARKETS = {'Cincinnati', 'Kansas City', 'Memphis', 'Nashville', 'Philadelphia', 'Providence', 'St. Louis',
                        'Washington DC'}
@@ -502,12 +502,12 @@ AMBIGUOUS_CITIES = {c for c, s in _city_states.items() if len(s) > 1 and c not i
 
 
 def us_city(call, fallback=None):
-    """The station's market for display: 'Portland, ME' when another state has a Portland market too."""
+    """The station's market for display: 'Portland ME' when another state has a Portland market too."""
     st = US_STATIONS.get(call or '') or {}
     city = st.get('city') or fallback
     state = re.sub(r'\s*\((?:U\.S\. )?state\)', '', st.get('state') or '').strip()
     if city in AMBIGUOUS_CITIES and STATE_ABBR.get(state):
-        return f'{city}, {STATE_ABBR[state]}'
+        return f'{city} {STATE_ABBR[state]}'
     return city
 
 
@@ -773,7 +773,7 @@ def partial_local(name):
     if place:
         place = smart_case(place) if place.isupper() else place
         if place in AMBIGUOUS_CITIES and states and STATE_ABBR.get(states[0]):
-            place = f'{place}, {STATE_ABBR[states[0]]}'          # 'Lafayette, IN PBS 65' -> 'Lafayette, IN'
+            place = f'{place} {STATE_ABBR[states[0]]}'           # 'Lafayette, IN PBS 65' -> 'Lafayette IN'
         return format_local('US', place, net)
     if m.group('num'):
         return f"US: {net} {m.group('num')}"
@@ -1225,9 +1225,9 @@ REGIONAL_LOCALS = [
 ]
 REGIONAL_LOCAL_RES = [(re.compile(rx, re.I), f) for rx, f in REGIONAL_LOCALS]
 # the same names as the stations' markets where a city name is used in two states
-REGIONAL_STATE = {'Springfield': 'Springfield, MA', 'Rochester': 'Rochester, NY', 'Albany': 'Albany, NY',
-                  'Columbus': 'Columbus, OH', 'Wilmington': 'Wilmington, NC', 'Portland': 'Portland, OR',
-                  'Richmond': 'Richmond, VA', 'Hartford': 'Hartford, CT', 'Charleston': 'Charleston, SC'}
+REGIONAL_STATE = {'Springfield': 'Springfield MA', 'Rochester': 'Rochester NY', 'Albany': 'Albany NY',
+                  'Columbus': 'Columbus OH', 'Wilmington': 'Wilmington NC', 'Portland': 'Portland OR',
+                  'Richmond': 'Richmond VA', 'Hartford': 'Hartford CT', 'Charleston': 'Charleston SC'}
 
 
 def regional_local(name, cc):
