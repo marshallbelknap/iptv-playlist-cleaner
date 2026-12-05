@@ -617,8 +617,8 @@ def format_local(cc, city=None, net=None, call=None, num=None):
     """'US: Boston - NBC - WBTS - 10'. Missing parts are left out."""
     if cc == 'US' and call and city:
         full = US_CITY_STATE.get(call.split('-')[0])
-        if full and full.rsplit(' ', 1)[0] == city:
-            city = full                          # 'Portland' -> 'Portland ME' (Portland OR is another market)
+        if full and full.split(',')[0] == city:
+            city = full                          # 'Portland' -> 'Portland, ME' (Portland, OR is another market)
     return f'{cc}: ' + ' - '.join(p for p in (city, net, call, num) if p)
 
 
