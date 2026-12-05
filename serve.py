@@ -215,9 +215,7 @@ class H(BaseHTTPRequestHandler):
             data = f'#EXTM3U x-tvg-url="{url}" url-tvg="{url}"'.encode() + data[nl:]
         data = data.replace(b'__SERVER__', f'{proto}://{host}{base}'.encode())  # name tiles drawn by this server
         self.send_response(200)
-        # plain text, not audio/x-mpegurl: players (Safari, UHF on iOS) read that type as a video stream (HLS)
-        self.send_header('Content-Type', 'text/plain; charset=utf-8')
-        self.send_header('Content-Disposition', f'inline; filename="{n}.m3u"')
+        self.send_header('Content-Type', 'audio/x-mpegurl; charset=utf-8')
         self.send_header('Content-Length', str(len(data)))
         self.end_headers()
         self.wfile.write(data)
